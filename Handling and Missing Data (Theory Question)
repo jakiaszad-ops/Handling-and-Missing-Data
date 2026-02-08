@@ -1,0 +1,69 @@
+
+     
+Q1. What are the most common reasons for missing data in ETL pipelines? data in ETL Pipelines
+
+A1. These are some coomon reasons for missing
+
+User Error: Form not filled properly
+
+System/Software Error: failed API call out, faulty sensors , sometimes ETL tools is pulling out data from a web connection and connection lost drops halfway hence data captured partially.
+
+optional fields: user allowed to skip questions.
+
+Data integration issues: format mismatches , encoding issues.
+
+Typo Error: typos, mis entries, wrong file handling.
+
+Q2. Why is blindly deleting rows with missing values considered a bad practice in ETL?
+
+A2. blindly deleting rows9 listwise deletion) with missing value can be very harmul due to the following reasons
+
+A loss of valubale information. B can be biased C.Reduced statistical power D broke relationship with other tables.
+
+Q3. Explain the difference between: Listwise deletion Column deletion Also mention one scenario where each is appropriate.
+
+A3. Listwise deletion is to deleting the entire row if any one value is missing in the row. EX : Appropriate Scenario: When the missing data is the primary target of your study.
+
+Example: If you are analyzing the effectiveness of a new medical drug and a patient's "Recovery Time" is missing, that row is useless because you cannot measure the very thing you are studying.
+
+While
+
+columnwise deletion menas it delete the entire category column from a data set. EX; If you are building a profile of app users and 95% of them left the "Hobbies" section blank you may delete this column.
+
+Q4. Why is median imputation preferred over mean imputation for skewed data such as income?
+
+A4. Median imputation is preferred for skewed data like income because the mean is highly sensitive to extreme values (outliers), while the median is robust.
+
+Q5. What is forward fill and in what type of dataset is it most useful?
+
+A5. Forward fill is most effective—and most commonly used—in Time-Series Datasets. In these datasets, the order of observations matters, and data points are often related to the ones that immediately preceded them.
+
+Q6. Why should flagging missing values be done before imputation in an ETL workflow?
+
+A5 Missing value can carrying a meaning helps predictive models adds transparency
+
+Q7. Consider a scenario where income is missing for many customers. How can this missingness itself provide business insights?
+
+Instead of seeing a "hole" in your database, see a behavioral signal. A missing value is a customer telling you, "I don't want to tell you this," or "I don't have time for this." Both are powerful insights for strategy.
+
+Q8. Listwise Deletion Remove all rows where Region is missing. Tasks: Identify affected rows Show the dataset after deletion Mention how many records were lost
+
+A8. 1. Affected RowsThe only row where the Region was missing (
+) was for Customer ID 105.
+
+image.png
+
+3 Total Records Lost: 1
+
+Q9 Imputation Handle missing values in Monthly_Sales using: Forward Fill Tasks: Apply forward fill Show before vs after values Explain why forward fill is suitable here
+
+A9 Python is not completed yet hence skiping this question once we cover it i will try to resolve it.
+
+Q10 Flagging Missing Data Create a flag column for missing Income. Tasks:
+
+Create Income_Missing_Flag (0 = present, 1 = missing)
+Show updated dataset
+Count how many customers have missing income
+image.png
+
+Total customers with missing income: 3
